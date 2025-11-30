@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nba-schedule
+    env: python
+    branch: main
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 4 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: SCHEDULE_TTL
+        value: "15"
+      - key: FLASK_DEBUG
+        value: "0"
